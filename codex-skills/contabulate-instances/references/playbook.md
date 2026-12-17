@@ -220,6 +220,16 @@ shared; the data side is per instance.
 - **Tests.** Copy `tests/glossary.spec.js` from a ported instance and edit its
   `CFG` block. The pager is hidden when a result fits one page, so helpers
   must not assume the page-size control is visible.
+- **Combined lookup choices (2026-12-17).** Every lookup instance uses the
+  same checkbox selection and “Use selected” action. Combine the selected
+  entries' unique written forms through `coverage` and `buildFormsRegex`,
+  then insert one ordinary regex term. Shared spellings must count once.
+  Keep single-word, single-form, and whole-root shortcuts. A draft selection
+  survives closing the lookup, but clears when its query changes or a term
+  is inserted. Keep the shared module, selection CSS, page hint, and
+  `port_lookup.py` boilerplate in sync. Copy `tests/glossary-selection.spec.js`
+  unchanged; verify exact union matching, one column, fresh-link counts,
+  keyboard selection, query changes, and mobile layout.
 
 ## Proper-name filtering contract
 

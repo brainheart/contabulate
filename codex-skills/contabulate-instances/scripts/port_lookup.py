@@ -25,6 +25,13 @@ CSS = """
 .lexicon-results { flex: 1 1 100%; max-height: 24rem; overflow-y: auto; border: 1px solid var(--border, #d9cfb8); border-radius: 6px; background: #fffdf8; }
 .lexicon-item { padding: .6rem .8rem; border-bottom: 1px solid var(--border, #e6dcc6); }
 .lexicon-item:last-child { border-bottom: 0; }
+.lexicon-actions { position: sticky; top: 0; z-index: 1; display: flex; flex-wrap: wrap; align-items: center; gap: .4rem .7rem; padding: .6rem .8rem; border-bottom: 1px solid var(--border, #d9cfb8); background: #fffdf8; }
+.lexicon-selection-hint { font-size: .88rem; }
+.lexicon-select-label { display: inline-flex; align-items: center; justify-content: center; min-width: 2rem; min-height: 2rem; cursor: pointer; vertical-align: middle; }
+.lexicon-select { width: 1.1rem; height: 1.1rem; margin: 0; accent-color: var(--burgundy, #8b1538); cursor: pointer; }
+.lexicon-select:focus-visible { outline: 2px solid var(--burgundy, #8b1538); outline-offset: 3px; }
+.lexicon-item.is-selected { background: #f8f0db; }
+.lexicon-actions button:disabled { opacity: .5; cursor: default; }
 .lexicon-head { display: flex; flex-wrap: wrap; align-items: baseline; gap: .35rem .8rem; }
 .lexicon-insert { font: inherit; cursor: pointer; padding: .1rem .7rem; border: 1px solid var(--burgundy, #8b1538); border-radius: 6px; background: #fff; color: var(--burgundy, #8b1538); }
 .lexicon-insert:hover, .lexicon-insert:focus-visible { background: var(--burgundy, #8b1538); color: #fff; }
@@ -60,7 +67,7 @@ def patches(language, lang, direction):
       <div id="lexicon" class="lexicon is-hidden">
         <label class="label-strong" for="lexiconInput">Find a{'n' if language[:1] in 'AEIOU' else ''} {language} word by its English meaning:</label>
         <input id="lexiconInput" class="query-input lexicon-input" type="search" autocomplete="off" spellcheck="false" placeholder="e.g. love, light, word" aria-controls="lexiconResults">
-        <span class="muted lexicon-hint">Pick a word to put it in the search box below, then hit “Add”.</span>
+        <span class="muted lexicon-hint">Pick one word, or tick several and choose “Use selected” to combine them, then hit “Add” below.</span>
         <div id="lexiconResults" class="lexicon-results is-hidden" aria-live="polite"></div>
       </div>
       <div class="controls-row">'''),
