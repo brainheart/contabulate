@@ -13,6 +13,7 @@ an instance with a divergent shell is reported rather than half-patched.
 It is safe to run twice: an instance that already has the lookup is left alone.
 """
 import argparse
+import hashlib
 import shutil
 import sys
 from pathlib import Path
@@ -222,8 +223,15 @@ def main():
     if args.check:
         print("All anchors found.")
         return 0
+    stylesheet = css.read_text(encoding="utf-8").rstrip("\n") + "\n" + CSS
+    module = (args.donor / "docs/js/glossary.js").read_bytes()
+    # CDN and browser caches can retain these files after Pages deploys.
+    # Version the URLs by content so a newly ported page loads its own assets.
+    for asset, content in (("css/main.css", stylesheet.encode("utf-8")), ("js/glossary.js", module)):
+        digest = hashlib.sha256(content).hexdigest()[:12]
+        html = html.replace(f'"{asset}"', f'"{asset}?v={digest}"')
     index.write_text(html, encoding="utf-8")
-    css.write_text(css.read_text(encoding="utf-8").rstrip("\n") + "\n" + CSS, encoding="utf-8")
+    css.write_text(stylesheet, encoding="utf-8")
     shutil.copyfile(args.donor / "docs/js/glossary.js", args.instance / "docs/js/glossary.js")
     print(f"Patched {index} and {css}; copied glossary.js from {args.donor}.")
     return 0

@@ -217,6 +217,10 @@ shared; the data side is per instance.
 - **Deploys.** A Pages build can sit queued for days. Check
   `gh run list -R brainheart/<repo>`; cancel a stuck run and request a new
   build with `gh api -X POST repos/brainheart/<repo>/pages/builds`.
+  After a successful deployment, CDN and browser caches can still retain
+  old JS/CSS for hours. Version changed asset URLs in `docs/index.html` with
+  a content hash (`?v=<sha256-prefix>`), and verify the URLs the live page
+  actually references. Refresh those hashes whenever the assets change.
 - **Tests.** Copy `tests/glossary.spec.js` from a ported instance and edit its
   `CFG` block. The pager is hidden when a result fits one page, so helpers
   must not assume the page-size control is visible.
